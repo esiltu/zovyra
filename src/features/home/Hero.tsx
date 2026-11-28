@@ -4,6 +4,7 @@ import { getCountry, sovereignCountries, type Country } from '@/data/countries'
 import { KineticText } from '@/components/ui/KineticText'
 import { searchStore } from '@/features/search/searchStore'
 import type { WorldGlobeHandle } from '@/features/globe/WorldGlobe'
+import { asset } from '@/lib/asset'
 
 const WorldGlobe = lazy(() => import('@/features/globe/WorldGlobe').then((m) => ({ default: m.WorldGlobe })))
 const TRENDING = ['JPN', 'MAR', 'PER', 'ITA', 'MEX'].map((c) => getCountry(c)!)
@@ -20,7 +21,7 @@ export function Hero({ onDiscover }: { onDiscover: (c: Country) => void }) {
 
   return (
     <section aria-label="Interactive globe" className="relative h-[100svh] min-h-[660px] overflow-hidden bg-space text-ivory">
-      <div aria-hidden className="absolute inset-0 bg-[url('/textures/night-sky.png')] bg-cover opacity-40" />
+      <div aria-hidden className="absolute inset-0 bg-cover opacity-40" style={{ backgroundImage: `url(${asset('textures/night-sky.png')})` }} />
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,transparent_20%,rgba(11,11,13,0.85)_75%)]" />
 
       <div className="absolute inset-0 top-[22%] md:left-[22%] md:top-0">

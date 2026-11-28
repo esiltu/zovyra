@@ -2,6 +2,8 @@
 
 Een interactief, editorial wereldplatform: verken elk land via eten, cultuur, plekken, muziek, taal en verhalen, vanaf een draaibare 3D-globe.
 
+**Live:** https://esiltu.github.io/zovyra/
+
 ## Lokaal starten
 
 ```bash
@@ -19,6 +21,10 @@ Open daarna **http://localhost:5280**.
 | `npm run lint` | Oxlint |
 
 Er zijn geen API-keys of `.env` nodig. De globe-texturen, landgrenzen, vlaggen en landdata worden lokaal meegeleverd. Alleen encyclopedische samenvattingen en foto's (Wikipedia) en bevolkingscijfers (World Bank) worden live opgehaald. Zonder internet tonen die blokken een nette lege of foutstatus.
+
+## Live zetten
+
+Elke push naar `main` bouwt en publiceert de site automatisch via GitHub Actions (`.github/workflows/deploy.yml`) op GitHub Pages. Lokaal draait de app op `/`; in productie op `/zovyra/`. Wil je een andere hostnaam of een eigen domein, bouw dan met `BASE_PATH=/ npm run build`.
 
 ## Wat zit erin
 

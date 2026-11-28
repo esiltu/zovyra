@@ -6,6 +6,7 @@ import { getCountry } from '@/data/countries'
 import { editorials } from '@/data/curated'
 import { GlobeCountryCard } from './GlobeCountryCard'
 import { useElementSize } from './useElementSize'
+import { asset } from '@/lib/asset'
 
 export interface WorldGlobeHandle {
   flyTo: (c: Country, pin?: boolean) => void
@@ -104,8 +105,8 @@ export const WorldGlobe = forwardRef<WorldGlobeHandle, Props>(function WorldGlob
             width={width}
             height={height}
             backgroundColor="rgba(0,0,0,0)"
-            globeImageUrl="/textures/earth-blue-marble.jpg"
-            bumpImageUrl="/textures/earth-topology.png"
+            globeImageUrl={asset('textures/earth-blue-marble.jpg')}
+            bumpImageUrl={asset('textures/earth-topology.png')}
             showAtmosphere
             atmosphereColor="#f0b48c"
             atmosphereAltitude={0.2}
